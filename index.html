@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #4facfe;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #007bff;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.lulus {
+    color: green;
+}
+
+.tidak {
+    color: red;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🎓 Pengumuman Kelulusan</h1>
+    <p>Masukkan NISN / Nama</p>
+
+    <input type="text" id="search" placeholder="Contoh: 1234567890">
+    <button onclick="cekKelulusan()">Cek Hasil</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+// DATABASE SEMENTARA
+const data = [
+    {nisn: "123", nama: "Budi", status: "LULUS"},
+    {nisn: "456", nama: "Siti", status: "TIDAK LULUS"},
+    {nisn: "789", nama: "Andi", status: "LULUS"}
+];
+
+function cekKelulusan() {
+    const input = document.getElementById("search").value.toLowerCase();
+    const resultDiv = document.getElementById("result");
+
+    const siswa = data.find(s => 
+        s.nisn === input || s.nama.toLowerCase() === input
+    );
+
+    if (siswa) {
+        if (siswa.status === "LULUS") {
+            resultDiv.innerHTML = `Selamat 🎉<br>${siswa.nama}<br>ANDA DINYATAKAN <span class="lulus">LULUS</span>`;
+        } else {
+            resultDiv.innerHTML = `${siswa.nama}<br>ANDA DINYATAKAN <span class="tidak">TIDAK LULUS</span>`;
+        }
+    } else {
+        resultDiv.innerHTML = "Data tidak ditemukan!";
+    }
+}
+</script>
+
+</body>
+</html>
